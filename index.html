@@ -1,31 +1,656 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-G4PYSBW805"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-G4PYSBW805');
-</script>
-
-  gtag('config', 'G-본인의측정ID');
-</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G4PYSBW805"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-G4PYSBW805');
+  </script>
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>메가스페이스 회기점</title>
-  <link rel="stylesheet" href="css/styles.css" />
+  <title>메가스페이스 회기점 | 프리미엄 여성 전용 풀옵션 원룸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ivory-bg: #FAF7F2;
+      --ivory-soft: #F2EAE0;
+      --ivory-card: #FFFDF9;
+      --espresso: #2D221D;
+      --espresso-soft: #5C4940;
+      --taupe: #9E7E5E;
+      --taupe-dark: #7A5F44;
+      --gold-accent: #C7AA86;
+      --border-warm: #E4D7C5;
+      --shadow-warm: 0 12px 32px rgba(45, 34, 29, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 92px;
+      font-family: "Noto Sans KR", Arial, sans-serif;
+      background-color: var(--ivory-bg);
+      color: var(--espresso);
+      line-height: 1.65;
+    }
+
+    /* 상단 네비게이션 */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(45, 34, 29, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(199, 170, 134, 0.25);
+      transition: padding 0.2s ease, background-color 0.2s ease;
+    }
+
+    body.shrink .site-header {
+      background-color: rgba(45, 34, 29, 0.98);
+    }
+
+    .site-nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ivory-bg);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      white-space: nowrap;
+    }
+
+    .brand-link img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid var(--gold-accent);
+    }
+
+    .nav-menu {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin: 0 0 0 auto;
+      padding: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+    }
+
+    .nav-menu::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-menu a {
+      color: rgba(250, 247, 242, 0.85);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      color: #E7D4B9;
+      border-bottom-color: var(--gold-accent);
+    }
+
+    /* 함께 운영하는 지점 (상단 바 & 하단 푸터) */
+    .sister-bar {
+      background-color: var(--ivory-soft);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 8px 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--espresso-soft);
+    }
+
+    .sister-bar a,
+    .site-footer a {
+      color: var(--taupe-dark);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold-accent);
+      padding-bottom: 1px;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .sister-bar a:hover,
+    .site-footer a:hover {
+      color: var(--espresso);
+      border-bottom-color: var(--espresso);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-warm);
+      background-color: var(--ivory-soft);
+      padding: 28px 20px 36px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--espresso-soft);
+    }
+
+    .site-footer p {
+      margin: 6px 0;
+    }
+
+    /* 히어로 */
+    .hero {
+      background:
+        radial-gradient(circle at top right, rgba(199, 170, 134, 0.24), transparent 46%),
+        linear-gradient(180deg, var(--ivory-card) 0%, var(--ivory-soft) 100%);
+      border-bottom: 1px solid var(--border-warm);
+      padding: 72px 20px 64px;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--taupe-dark);
+      border: 1px solid var(--border-warm);
+      background: var(--ivory-card);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0 0 14px;
+      font-family: "Cormorant Garamond", "Noto Sans KR", serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.18;
+      color: var(--espresso);
+    }
+
+    .hero p {
+      margin: 0 0 26px;
+      color: var(--espresso-soft);
+      font-size: 1.02rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--espresso);
+      color: var(--ivory-bg);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--taupe-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: var(--ivory-card);
+      color: var(--espresso);
+      border: 1px solid var(--border-warm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--taupe);
+      transform: translateY(-2px);
+    }
+
+    .hero-card {
+      background-color: var(--ivory-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: var(--shadow-warm);
+    }
+
+    .hero-card img {
+      width: 180px;
+      max-width: 100%;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      font-size: 0.9rem;
+      color: var(--espresso-soft);
+      margin: 0;
+    }
+
+    /* 섹션 공통 */
+    .page-main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-block {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .section-block:last-child {
+      border-bottom: none;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head span {
+      display: block;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--taupe-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: 1.75rem;
+      color: var(--espresso);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--espresso-soft);
+    }
+
+    /* 영상 & 그리드 */
+    .intro-video-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      margin: 26px auto 0;
+      padding-top: 56.25%;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-warm);
+      box-shadow: var(--shadow-warm);
+    }
+
+    .intro-video-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .grid-four {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-three {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: var(--ivory-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-warm);
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .card-body {
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .card-title {
+      margin: 0 0 4px;
+      font-weight: 700;
+      color: var(--espresso);
+      font-size: 0.98rem;
+    }
+
+    .card-sub {
+      margin: 2px 0;
+      color: var(--taupe-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .card-desc {
+      margin: 0;
+      color: var(--espresso-soft);
+      font-size: 0.92rem;
+    }
+
+    .sub-heading {
+      margin: 40px 0 14px;
+      font-size: 1.25rem;
+      color: var(--espresso);
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      background-color: var(--espresso);
+    }
+
+    .video-wrapper video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .note-text {
+      margin: 16px 0 0;
+      text-align: center;
+      color: var(--espresso-soft);
+      font-size: 0.95rem;
+    }
+
+    /* 오시는길 & 주변시설 & 문의 */
+    .location-box {
+      background-color: var(--ivory-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow-warm);
+    }
+
+    .location-box h3 {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
+      color: var(--espresso);
+    }
+
+    .map-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .info-list,
+    .biz-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .info-list li,
+    .biz-list li {
+      background-color: var(--ivory-soft);
+      border: 1px solid var(--border-warm);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.94rem;
+    }
+
+    .biz-list {
+      margin-top: 12px;
+    }
+
+    .nearby-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .nearby-grid li {
+      background-color: var(--ivory-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-warm);
+    }
+
+    .inquiry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .inquiry-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 600;
+      background-color: var(--espresso);
+      color: var(--ivory-bg);
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .inquiry-link:hover {
+      background-color: var(--taupe-dark);
+      transform: translateY(-2px);
+    }
+
+    /* Formspree 입실 문의 폼 */
+    .form-card {
+      margin-top: 24px;
+      background-color: var(--ivory-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: var(--shadow-warm);
+    }
+
+    .form-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.2rem;
+      color: var(--espresso);
+    }
+
+    .form-card .form-desc {
+      margin: 0 0 20px;
+      font-size: 0.92rem;
+      color: var(--espresso-soft);
+    }
+
+    .inquiry-form {
+      display: grid;
+      gap: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--espresso);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-warm);
+      background-color: var(--ivory-bg);
+      color: var(--espresso);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--taupe);
+      background-color: var(--ivory-card);
+    }
+
+    .form-group textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      background-color: var(--espresso);
+      color: var(--ivory-bg);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .form-submit:hover {
+      background-color: var(--taupe-dark);
+      transform: translateY(-2px);
+    }
+
+    /* 하단 플로팅 CTA (청량리점 스타일) */
+    .floating-cta {
+      position: fixed;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      width: min(680px, calc(100% - 28px));
+      background-color: rgba(45, 34, 29, 0.96);
+      border: 1px solid rgba(199, 170, 134, 0.45);
+      border-radius: 999px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 14px 32px rgba(45, 34, 29, 0.28);
+      z-index: 999;
+    }
+
+    .floating-cta a {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ivory-bg);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .floating-cta a.primary-pill {
+      background-color: var(--gold-accent);
+      color: var(--espresso);
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+      .site-nav {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .nav-menu {
+        margin-left: 0;
+        width: 100%;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <nav class="site-nav">
-      <div class="nav-logo">
-        <!-- logo1 파일명 -->
+      <a href="#top" class="brand-link">
         <img src="images/logo.jpg" alt="메가스페이스 로고" />
-      </div>
+        <span>메가스페이스 회기점</span>
+      </a>
       <ul class="nav-menu">
         <li><a href="#intro">소개</a></li>
         <li><a href="#facilities">시설안내</a></li>
@@ -38,70 +663,45 @@
     </nav>
   </header>
 
-  <!-- │ 2) Hero 섹션: 오직 logo2만 중앙에 배치, 배경은 단색→그라데이션    │ -->
-  <section class="hero-simple">
-    <div class="hero-content">
-      <!-- logo2-->
-      <img src="images/logo2.jpg" alt="메가스페이스 로고" class="hero-logo" />
-      <h1 class="hero-title">프리미엄 여성 전용 풀옵션 원룸</h1>
-      <p class="hero-subtitle">
-        안전하고 편리한 주거 공간, 메가스페이스 회기점에서 시작하세요.
-      </p>
-      <a href="#facilities" class="hero-cta">시설 안내 보기</a>
-    </div>
-  </section>
+  <div class="sister-bar">
+    함께 운영하는 지점 :
+    <a href="https://seong-eun12.github.io/thenurim-cheongnyangni/" target="_blank" rel="noopener">
+      레지던스 더누림 프리미엄원룸텔 청량리역점 ↗
+    </a>
+  </div>
 
-  <!-- 2) 섹션 카드 그리드: 큰 타일 형태로 7개 메뉴 구성             -->
-  <section class="card-grid-container">
-    <div class="card-grid">
-      <!-- 소개 카드 -->
-      <div class="section-card" data-target="intro">
-        <h3>소개</h3>
-        <p>메가스페이스 회기점의 브랜드와 철학을 한눈에</p>
+  <section id="top" class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Women-Only Residence · Hoegi</span>
+        <h1>프리미엄 여성 전용 풀옵션 원룸</h1>
+        <p>
+          안전하고 편리한 주거 공간, 메가스페이스 회기점에서 시작하세요.
+          2022년 7월 신축된 공간에서 보안과 청결, 생활 편의를 한 번에 경험해 보세요.
+        </p>
+        <div class="hero-actions">
+          <a href="#personal" class="btn-primary">객실 및 요금 보기</a>
+          <a href="#inquiry" class="btn-secondary">입실 문의하기</a>
+        </div>
       </div>
-      <!-- 시설 안내 카드 -->
-      <div class="section-card" data-target="facilities">
-        <h3>시설 안내</h3>
-        <p>입주민의 안전과 편의를 최우선으로 고려</p>
-      </div>
-      <!-- 개인시설 카드 -->
-      <div class="section-card" data-target="personal">
-        <h3>개인시설</h3>
-        <p>풀옵션 개인실 사진 및 동영상으로 확인</p>
-      </div>
-      <!-- 공용시설 카드 -->
-      <div class="section-card" data-target="common">
-        <h3>공용시설</h3>
-        <p>주방·인덕션·전자레인지·정수기 등</p>
-      </div>
-      <!-- 오는길 카드 -->
-      <div class="section-card" data-target="location">
-        <h3>오는길</h3>
-        <p>지하철·버스 정보와 지도 안내</p>
-      </div>
-      <!-- 주변시설 카드 -->
-      <div class="section-card" data-target="nearby">
-        <h3>주변시설</h3>
-        <p>편의점·카페·맛집 등 주변 관광 정보</p>
-      </div>
-      <!-- 입실문의 카드 -->
-      <div class="section-card" data-target="inquiry">
-        <h3>입실문의</h3>
-        <p>문의 전화번호·이메일·폼 정보를 확인</p>
+      <div class="hero-card">
+        <img src="images/logo2.jpg" alt="메가스페이스 로고" />
+        <p class="hero-meta">서울 동대문구 회기로 117, 2·3층 · 매일 00:00 ~ 24:00</p>
       </div>
     </div>
   </section>
 
-  <!-- 3) 모든 섹션 콘텐츠: 초기엔 display:none, 클릭 시 슬라이드 다운 -->
-  <div class="sections-wrapper">
-    <section id="intro" class="container section hidden">
-      <h2>소개</h2>
-      <p>
-        메가스페이스 회기점은 프리미엄 여성 전용 풀옵션 원룸으로, 2022년 7월
-        신축된 안전하고 편리한 주거 공간을 제공합니다.  
-        편의 시설, 교통, 보안 시스템 등 모든 분들이 만족할 수 있는 환경을
-        갖추고 있습니다.
-      </p>
+  <main class="page-main">
+    <section id="intro" class="section-block">
+      <div class="section-head">
+        <span>01 · Introduction</span>
+        <h2>소개</h2>
+        <p>
+          메가스페이스 회기점은 프리미엄 여성 전용 풀옵션 원룸으로, 2022년 7월
+          신축된 안전하고 편리한 주거 공간을 제공합니다. 편의 시설, 교통, 보안
+          시스템 등 모든 분들이 만족할 수 있는 환경을 갖추고 있습니다.
+        </p>
+      </div>
       <div class="intro-video-wrapper">
         <iframe
           src="https://www.youtube.com/embed/iLKecDgbcB4"
@@ -111,272 +711,330 @@
           title="메가스페이스 회기점 소개영상"
         ></iframe>
       </div>
-
-        <div class="more-link" style="text-align:center; margin-top:24px;">
-          <a
-            href="https://blog.naver.com/megaspace_/223491402277"
-            target="_blank"
-            rel="noopener"
-            class="btn-blog"
-          >
-            📝 블로그에서 자세히 보기
-          </a>
-        </div>
-      </section>
-      
-
-    <!-- 3.2 시설안내 섹션 -->
-    <section id="facilities" class="container section hidden">
-      <h2>시설안내</h2>
-      <p>
-        메가스페이스 회기점은 안전한 주거 환경을 위해 최신식 보안 시스템과
-        철저한 위생 관리를 운영하고 있습니다. 아래 이미지를 통해 각 시설의
-        특징을 확인해보세요.
-      </p>
-      <!-- 그리드 레이아웃: 각 아이템 배치 -->
-      <div class="grid-four">
-        <!-- 3.1 디지털 도어락 -->
-        <div class="grid-item">
-          <img src="images/secret3.jpg" alt="디지털 도어락 설치 모습" />
-          <p class="caption">🔒 최신식 디지털 도어락 설치로 안전한 출입 관리</p>
-        </div>
-        <!-- 3.2 3중 보안 시스템 -->
-        <div class="grid-item">
-          <img src="images/secret1.jpg" alt="3중 보안 시스템(비밀번호 인증)" />
-          <p class="caption">🛡️ 비밀번호 인증 3중 보안</p>
-        </div>
-        <!-- 3.3 매달 방역 실시 -->
-        <div class="grid-item">
-          <img src="images/secret4.jpg" alt="매달 전문업체 방역 작업" />
-          <p class="caption">✨ 매달 전실 전문업체에서 실시하는 철저한 방역</p>
-        </div>
-        <!-- 3.4 복도 및 주변 CCTV -->
-        <div class="grid-item">
-          <img src="images/secret2.jpg" alt="복도 및 주변에 설치된 고화질 CCTV 모습" />
-          <p class="caption">📹 24시간 녹화되는 복도·주변 CCTV 설치</p>
-        </div>
+      <div style="text-align:center; margin-top:24px;">
+        <a
+          href="https://blog.naver.com/megaspace_/223491402277"
+          target="_blank"
+          rel="noopener"
+          class="btn-primary"
+        >
+          📝 블로그에서 자세히 보기
+        </a>
       </div>
     </section>
 
-    <!-- 3.3 개인시설 섹션 -->
-    <section id="personal" class="container section hidden">
-      <h2>개인시설</h2>
-      <!-- 사진 그리드 -->
-      <div class="grid-three">
-        <div class="grid-item">
-          <img src="images/room1.jpeg" alt="개인실 1: 침대, 책상, 세탁기 풀옵션 제공" />
-          <p>STANDARD ROOM</p>
-          <p>600,000원</p>
-        </div>
-        <div class="grid-item">
-          <img src="images/room2.jpeg" alt="개인실 2: 주방, 냉장고 풀옵션 제공" />
-          <p>DELUXE ROOM</p>
-          <p>650,000원</p>
-        </div>
-        <div class="grid-item">
-          <img src="images/room3.jpeg" alt="개인실 3: 욕실, 샤워실 풀옵션 제공" />
-          <p>SUITE ROOM</p>
-          <p>700,000원</p>
-          <p>750,000원</p>
-
-        </div>
+    <section id="facilities" class="section-block">
+      <div class="section-head">
+        <span>02 · Security & Care</span>
+        <h2>시설안내</h2>
+        <p>
+          메가스페이스 회기점은 안전한 주거 환경을 위해 최신식 보안 시스템과
+          철저한 위생 관리를 운영하고 있습니다.
+        </p>
       </div>
-      <p class="caption">전실 풀옵션 제공으로 편안한 거주 환경을 보장합니다.</p>
-      <!-- 동영상 그리드 -->
-      <h3>개인시설 소개영상</h3>
-      <div class="grid-three video-grid">
-        <div class="grid-item">
+      <div class="grid-four">
+        <article class="card">
+          <img src="images/secret3.jpg" alt="디지털 도어락 설치 모습" />
+          <div class="card-body">
+            <p class="card-desc">🔒 최신식 디지털 도어락 설치로 안전한 출입 관리</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="images/secret1.jpg" alt="3중 보안 시스템(비밀번호 인증)" />
+          <div class="card-body">
+            <p class="card-desc">🛡️ 비밀번호 인증 3중 보안</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="images/secret4.jpg" alt="매달 전문업체 방역 작업" />
+          <div class="card-body">
+            <p class="card-desc">✨ 매달 전실 전문업체에서 실시하는 철저한 방역</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="images/secret2.jpg" alt="복도 및 주변에 설치된 고화질 CCTV 모습" />
+          <div class="card-body">
+            <p class="card-desc">📹 24시간 녹화되는 복도·주변 CCTV 설치</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="personal" class="section-block">
+      <div class="section-head">
+        <span>03 · Private Rooms</span>
+        <h2>개인시설</h2>
+        <p>전실 풀옵션 제공으로 편안한 거주 환경을 보장합니다.</p>
+      </div>
+      <div class="grid-three">
+        <article class="card">
+          <img src="images/room1.jpeg" alt="개인실 1: 침대, 책상, 세탁기 풀옵션 제공" />
+          <div class="card-body">
+            <p class="card-title">STANDARD ROOM</p>
+            <p class="card-sub">600,000원</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="images/room2.jpeg" alt="개인실 2: 주방, 냉장고 풀옵션 제공" />
+          <div class="card-body">
+            <p class="card-title">DELUXE ROOM</p>
+            <p class="card-sub">650,000원</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="images/room3.jpeg" alt="개인실 3: 욕실, 샤워실 풀옵션 제공" />
+          <div class="card-body">
+            <p class="card-title">SUITE ROOM</p>
+            <p class="card-sub">700,000원</p>
+            <p class="card-sub">750,000원</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="sub-heading">개인시설 소개영상</h3>
+      <div class="grid-three">
+        <article class="card">
           <div class="video-wrapper">
             <video controls>
               <source src="videos/place1.mp4" type="video/mp4" />
             </video>
           </div>
-          <p class="video-caption">Room1</p>
-        </div>
-        <div class="grid-item">
+          <div class="card-body">
+            <p class="card-title">Room1</p>
+          </div>
+        </article>
+        <article class="card">
           <div class="video-wrapper">
             <video controls>
               <source src="videos/place2.mp4" type="video/mp4" />
             </video>
           </div>
-          <p class="video-caption">Room2</p>
-        </div>
-        <div class="grid-item">
+          <div class="card-body">
+            <p class="card-title">Room2</p>
+          </div>
+        </article>
+        <article class="card">
           <div class="video-wrapper">
             <video controls>
               <source src="videos/place3.mp4" type="video/mp4" />
             </video>
           </div>
-          <p class="video-caption">Room3</p>
-        </div>
+          <div class="card-body">
+            <p class="card-title">Room3</p>
+          </div>
+        </article>
       </div>
-      <p class="caption">각 개인시설을 동영상으로 확인해 보세요.</p>
+      <p class="note-text">각 개인시설을 동영상으로 확인해 보세요.</p>
     </section>
 
-    <!-- 3.4 공용시설 섹션 -->
-    <section id="common" class="container section hidden">
-      <h2>공용시설</h2>
+    <section id="common" class="section-block">
+      <div class="section-head">
+        <span>04 · Shared Spaces</span>
+        <h2>공용시설</h2>
+        <p>청결하게 관리되는 공용 공간으로 입주민 편의를 제공합니다.</p>
+      </div>
       <div class="grid-three">
-        <div class="grid-item">
+        <article class="card">
           <img src="images/common1.jpeg" alt="공용 주방 전경: 넓은 조리대와 싱크대, 수납장" />
-          <p>공용 주방: 넓은 조리대와 충분한 수납 공간</p>
-        </div>
-        <div class="grid-item">
+          <div class="card-body">
+            <p class="card-desc">공용 주방: 넓은 조리대와 충분한 수납 공간</p>
+          </div>
+        </article>
+        <article class="card">
           <img src="images/common2.jpeg" alt="공용 인덕션: 2구 인덕션과 환풍기 완비" />
-          <p>공용 인덕션: 2구 인덕션과 환풍기 완비</p>
-        </div>
-        <div class="grid-item">
+          <div class="card-body">
+            <p class="card-desc">공용 인덕션: 2구 인덕션과 환풍기 완비</p>
+          </div>
+        </article>
+        <article class="card">
           <img src="images/common6.jpeg" alt="공용 전자레인지: 입주민 누구나 사용 가능" />
-          <p>공용 전자레인지,전기밥솥,쌀 제공</p>
-        </div>
-        <div class="grid-item">
+          <div class="card-body">
+            <p class="card-desc">공용 전자레인지,전기밥솥,쌀 제공</p>
+          </div>
+        </article>
+        <article class="card">
           <img src="images/common3.jpeg" alt="공용 정수기: 냉·온수 제공, 필터 정기 교체" />
-          <p>공용 정수기: 냉·온수 모두 제공, 필터 정기 교체</p>
-        </div>
-        <div class="grid-item">
+          <div class="card-body">
+            <p class="card-desc">공용 정수기: 냉·온수 모두 제공, 필터 정기 교체</p>
+          </div>
+        </article>
+        <article class="card">
           <img src="images/common4.jpeg" alt="복도 전경: 넓고 깔끔한 복도 모습" />
-          <p>복도 전경: 청결하게 관리되는 넓은 복도</p>
-        </div>
-        <div class="grid-item">
+          <div class="card-body">
+            <p class="card-desc">복도 전경: 청결하게 관리되는 넓은 복도</p>
+          </div>
+        </article>
+        <article class="card">
           <img src="images/common5.jpeg" alt="복도 개인 신발장: 각 방 앞에 배정된 개인 신발장" />
-          <p>복도 신발장: 현관 앞에 배정된 개인 신발장 제공</p>
-        </div>
+          <div class="card-body">
+            <p class="card-desc">복도 신발장: 현관 앞에 배정된 개인 신발장 제공</p>
+          </div>
+        </article>
       </div>
-      <p class="caption">청결하게 관리되는 공용 공간으로 입주민 편의를 제공합니다.</p>
     </section>
 
-    <!-- 3.5 오시는길 섹션 -->
-    <section id="location" class="container section hidden">
-      <h2>오시는길</h2>
-      <!-- 주소 및 길찾기/지도 보기 버튼 -->
-      <div class="address-and-buttons">
-        <div class="address-text">
-          <h3>메가스페이스 회기점<brgitg>
-          서울특별시 동대문구 회기로 117, 2·3층 (회기동)</h3>
-        </div>
+    <section id="location" class="section-block">
+      <div class="section-head">
+        <span>05 · Location</span>
+        <h2>오시는길</h2>
+      </div>
+      <div class="location-box">
+        <h3>메가스페이스 회기점<br>서울특별시 동대문구 회기로 117, 2·3층 (회기동)</h3>
         <div class="map-buttons">
-          <!-- 길찾기 버튼 -->
           <a
             href="https://map.naver.com/v5/directions/-/14122293?c=15,0,0,0,dh&placeId=1713464640"
             target="_blank"
             rel="noopener"
-            class="btn-map-route"
+            class="btn-primary"
           >
             🚗 길찾기
           </a>
-          <!-- 지도에서 보기 버튼 -->
           <a
             href="https://map.naver.com/v5/entry/place/1713464640"
             target="_blank"
             rel="noopener"
-            class="btn-map-view"
+            class="btn-secondary"
           >
             📍 지도에서 보기
           </a>
         </div>
-      </div>
-      <!-- 정보 리스트 -->
-      <ul class="info-list">
-        <li>
-          <span class="info-icon">⏰</span>
-          <span class="info-label">이용시간:</span>
-          <span class="info-value">매일 00:00 ~ 24:00</span>
-        </li>
-        <li>
-          <span class="info-icon">📞</span>
-          <span class="info-label">전화번호:</span>
-          <span class="info-value">070-8065-8831</span>
-        </li>
-        <li>
-          <span class="info-icon">📶</span>
-          <span class="info-label">와이파이</span>
-        </li>
-        <li>
-          <span class="info-icon">🏠</span>
-          <span class="info-label">공용시설</span>
-        </li>
-        <li>
-          <span class="info-icon">🛏️</span>
-          <span class="info-label">침대방</span>
-        </li>
-      </ul>
-      <!-- 사업자 정보 -->
-      <div class="business-info">
-        <ul>
-          <li>
-            <span class="biz-icon">👤</span>
-            <span class="biz-label">상호명:</span>
-            <span class="biz-value">메가스페이스 회기점</span>
-          </li>
-          <li>
-            <span class="biz-icon">🏢</span>
-            <span class="biz-label">대표자:</span>
-            <span class="biz-value">남명이</span>
-          </li>
+        <ul class="info-list">
+          <li>⏰ 이용시간: 매일 00:00 ~ 24:00</li>
+          <li>📞 전화번호: 070-8065-8831</li>
+          <li>📶 와이파이</li>
+          <li>🏠 공용시설</li>
+          <li>🛏️ 침대방</li>
+        </ul>
+        <ul class="biz-list">
+          <li>👤 상호명: 메가스페이스 회기점</li>
+          <li>🏢 대표자: 남명이</li>
         </ul>
       </div>
     </section>
 
-    <!-- 3.6 주변시설 섹션 -->
-    <section id="nearby" class="container section hidden">
+    <section id="nearby" class="section-block">
+      <div class="section-head">
+        <span>06 · Neighborhood</span>
         <h2>주변시설</h2>
         <p>메가스페이스 회기점 주변에는 대학, 연구소, 병원부터 편의점·마트·맛집까지 다양한 시설이 밀집해 있습니다.</p>
-        <ul class="nearby-list">
-          <li>📚 경희대학교</li>
-          <li>📗 한국외국어대학교</li>
-          <li>🏫 고려대학교</li>
-          <li>🔬 KAIST 서울캠퍼스</li>
-          <li>🏥 경희대병원</li>
-          <li>🔬 KIST (한국과학기술연구원)</li>
-          <li>🧫 한국바이오생명공학연구원</li>
-          <li>🍽️ 회기역 맛집 거리</li>
-          <li>🛒 편의점 • 대형마트</li>
-        </ul>
-      </section>
-
-    <!-- 3.7 입실문의 섹션 -->
-    <section id="inquiry" class="container section hidden">
-      <h2>입실문의</h2>
-      <!-- 카드 레이아웃 -->
-      <div class="inquiry-card">
-        <ul class="inquiry-list">
-          <!-- 카톡 문의 -->
-          <li class="inquiry-item">
-            <a
-              href="https://pf.kakao.com/_uFnhG"
-              target="_blank"
-              rel="noopener"
-              class="inquiry-button"
-            >
-              <span class="icon">💬</span>
-              <span class="label">카톡으로 문의하기</span>
-            </a>
-          </li>
-          <!-- 전화 문의 -->
-          <li class="inquiry-item">
-            <a href="tel:07080658831" class="inquiry-button">
-              <span class="icon">📞</span>
-              <span class="label">070-8065-8831 전화하기</span>
-            </a>
-          </li>
-          <!-- 네이버 톡톡 문의 -->
-          <li class="inquiry-item">
-            <a
-              href="https://map.naver.com/p/entry/place/1713464640?placePath=/home?entry=plt&from=map&fromPanelNum=1&additionalHeight=76&timestamp=202506061356&locale=ko&svcName=map_pcv5&searchType=place&lng=127.0495869&lat=37.5916175&c=15.00,0,0,0,dh"
-              target="_blank"
-              rel="noopener"
-              class="inquiry-button"
-            >
-              <span class="icon">🗺️</span>
-              <span class="label">네이버 톡톡으로 문의하기</span>
-            </a>
-          </li>
-        </ul>
       </div>
+      <ul class="nearby-grid">
+        <li>📚 경희대학교</li>
+        <li>📗 한국외국어대학교</li>
+        <li>🏫 고려대학교</li>
+        <li>🔬 KAIST 서울캠퍼스</li>
+        <li>🏥 경희대병원</li>
+        <li>🔬 KIST (한국과학기술연구원)</li>
+        <li>🧫 한국바이오생명공학연구원</li>
+        <li>🍽️ 회기역 맛집 거리</li>
+        <li>🛒 편의점 • 대형마트</li>
+      </ul>
     </section>
 
-  </div> 
+    <section id="inquiry" class="section-block">
+      <div class="section-head">
+        <span>07 · Contact</span>
+        <h2>입실문의</h2>
+        <p>편하신 채널로 바로 문의하시거나 아래 양식을 남겨주시면 빠르게 연락드리겠습니다.</p>
+      </div>
 
-  <script src="js/main.js"></script>
+      <div class="inquiry-grid">
+        <a href="https://pf.kakao.com/_uFnhG" target="_blank" rel="noopener" class="inquiry-link">
+          💬 카톡으로 문의하기
+        </a>
+        <a href="tel:07080658831" class="inquiry-link">
+          📞 070-8065-8831 전화하기
+        </a>
+        <a
+          href="https://map.naver.com/p/entry/place/1713464640?placePath=/home?entry=plt&from=map&fromPanelNum=1&additionalHeight=76&timestamp=202506061356&locale=ko&svcName=map_pcv5&searchType=place&lng=127.0495869&lat=37.5916175&c=15.00,0,0,0,dh"
+          target="_blank"
+          rel="noopener"
+          class="inquiry-link"
+        >
+          🗺️ 네이버 톡톡으로 문의하기
+        </a>
+      </div>
+
+      <div class="form-card">
+        <h3>간편 입실 문의</h3>
+        <p class="form-desc">희망 입실일과 객실 타입을 남겨주시면 확인 후 답변드립니다.</p>
+        <form action="https://formspree.io/f/moewpklk" method="POST" class="inquiry-form">
+          <input type="hidden" name="지점" value="메가스페이스 회기점" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inq-name">이름 *</label>
+              <input id="inq-name" type="text" name="name" placeholder="홍길동" required />
+            </div>
+            <div class="form-group">
+              <label for="inq-phone">연락처 *</label>
+              <input id="inq-phone" type="tel" name="phone" placeholder="010-0000-0000" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="inq-date">희망 입실일</label>
+              <input id="inq-date" type="date" name="move_in_date" />
+            </div>
+            <div class="form-group">
+              <label for="inq-room">희망 객실</label>
+              <select id="inq-room" name="room_type">
+                <option value="미정 / 상담 후 결정">미정 / 상담 후 결정</option>
+                <option value="STANDARD ROOM (600,000원)">STANDARD ROOM (600,000원)</option>
+                <option value="DELUXE ROOM (650,000원)">DELUXE ROOM (650,000원)</option>
+                <option value="SUITE ROOM (700,000원 / 750,000원)">SUITE ROOM (700,000원 / 750,000원)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="inq-message">문의 내용</label>
+            <textarea id="inq-message" name="message" placeholder="거주 기간, 방문 상담 가능 시간 등 궁금한 점을 남겨주세요."></textarea>
+          </div>
+          <button type="submit" class="form-submit">입실 문의 보내기</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      함께 운영하는 지점 :
+      <a href="https://seong-eun12.github.io/thenurim-cheongnyangni/" target="_blank" rel="noopener">
+        레지던스 더누림 프리미엄원룸텔 청량리역점 ↗
+      </a>
+    </p>
+    <p>© 메가스페이스 회기점 · 서울특별시 동대문구 회기로 117, 2·3층 (회기동)</p>
+  </footer>
+
+  <div class="floating-cta" aria-label="빠른 문의">
+    <a href="tel:07080658831">전화</a>
+    <a href="https://pf.kakao.com/_uFnhG" target="_blank" rel="noopener" class="primary-pill">카톡 문의</a>
+    <a href="#inquiry">문의 모음</a>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const sections = document.querySelectorAll(".section-block");
+      const navLinks = document.querySelectorAll(".nav-menu a");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((link) => {
+              link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+            });
+          });
+        },
+        { rootMargin: "-25% 0px -60% 0px" }
+      );
+
+      sections.forEach((sec) => observer.observe(sec));
+    });
+
+    window.addEventListener("scroll", () => {
+      document.body.classList.toggle("shrink", window.scrollY > 50);
+    });
+  </script>
 </body>
 </html>
